@@ -1,6 +1,5 @@
-# XGBoost-and-Adaboost-with-oversampling-SMOTE
 
-# 🩺 Sistem Prediksi Diagnosis Diabetes Mellitus dengan SMOTE, AdaBoost, dan XGBoost
+# Sistem Prediksi Diagnosis Diabetes Mellitus dengan SMOTE, AdaBoost, dan XGBoost
 
 ## 📌 Introduction
 
@@ -36,3 +35,76 @@ Selain notebook analisis, proyek ini juga menyediakan **aplikasi web berbasis St
 ---
 
 ## 📁 Project Structure
+
+
+---
+
+## 📊 Dataset Overview
+
+Dataset terdiri dari:
+
+- **200 baris data**
+- **9 fitur klinis**
+- Target: `DX` (Diagnosis)
+  - `0` → NON DM
+  - `1` → DM
+
+### 🔎 Fitur yang Digunakan
+
+- Umur
+- JK (Jenis Kelamin)
+- IMT (Indeks Massa Tubuh)
+- Lingkar Perut
+- Tekanan Darah Sistolik
+- Tekanan Darah Diastolik
+- Hba1c
+- GDPuasa (Gula Darah Puasa)
+- GD2PP (Gula Darah 2 Jam PP)
+
+---
+
+## ⚙️ Methodology
+
+### 1️⃣ Exploratory Data Analysis (EDA)
+- Pemeriksaan tipe data
+- Identifikasi missing values
+- Konversi kolom `Hba1c` dari string ke float
+- Statistik deskriptif
+
+### 2️⃣ Data Preprocessing
+- Encoding variabel kategori (`JK`)
+- Train-test split (80:20) dengan `stratify`
+- Normalisasi fitur numerik menggunakan `StandardScaler`
+
+### 3️⃣ Handling Imbalanced Data
+Menggunakan:
+- **SMOTE (Synthetic Minority Oversampling Technique)**
+
+Dilakukan hanya pada data training untuk mencegah data leakage.
+
+### 4️⃣ Model Training
+Beberapa skenario yang diuji:
+
+1. AdaBoost (Original)
+2. AdaBoost + SMOTE
+3. XGBoost (Original)
+4. XGBoost + SMOTE
+5. AdaBoost + Hyperparameter Tuning
+
+### 5️⃣ Evaluation Metrics
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Cross-Validation Accuracy
+- Confusion Matrix
+
+---
+
+## 💻 Installation
+
+### 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/username/diabetes-prediction.git
+cd diabetes-prediction
